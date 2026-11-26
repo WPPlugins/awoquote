@@ -1,0 +1,488 @@
+/* AwoQuote v1.0.0 — Corporate Price Quote & Proforma Studio (Free & PRO) */
+#awoquote-root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #dbe3ec;
+  --brand: #1e3a8a;
+  --accent: #d97706;
+  --sidebar: #0f2438;
+  --sidebar-ink: #f8fafc;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 16px 16px 16px 0;
+  border: 1px solid var(--line);
+}
+
+#awoquote-root[data-theme="dark"],
+html.dark #awoquote-root[data-theme="auto"],
+body.dark #awoquote-root[data-theme="auto"],
+body.dark-mode #awoquote-root[data-theme="auto"],
+body.wp-dark-mode-active #awoquote-root[data-theme="auto"] {
+  --bg: #09131f;
+  --surface: #112233;
+  --surface-alt: #162b40;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #26415c;
+  --brand: #3b82f6;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  #awoquote-root[data-theme="auto"] {
+    --bg: #09131f;
+    --surface: #112233;
+    --surface-alt: #162b40;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #26415c;
+    --brand: #3b82f6;
+    color-scheme: dark;
+  }
+}
+
+#awoquote-root * { box-sizing: border-box; }
+
+#awoquote-root .shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 82vh;
+}
+
+#awoquote-root aside {
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+#awoquote-root .logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+#awoquote-root .logo span { color: #fbbf24; }
+
+#awoquote-root .logo small {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+#awoquote-root .tag {
+  font-size: 12px;
+  color: #93c5fd;
+  margin-top: 4px;
+}
+
+#awoquote-root aside nav {
+  display: grid;
+  gap: 6px;
+}
+
+#awoquote-root aside nav button {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#awoquote-root aside nav button.active,
+#awoquote-root aside nav button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+#awoquote-root .nav-count {
+  background: #fbbf24;
+  color: #0f2438;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+#awoquote-root aside .bottom {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+}
+
+#awoquote-root aside label {
+  color: #cbd5e1;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+#awoquote-root aside select {
+  background: #16324f;
+  color: #fff;
+  border-color: #35586e;
+}
+
+#awoquote-root main {
+  padding: 24px;
+  overflow-x: auto;
+}
+
+#awoquote-root .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+#awoquote-root .eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+}
+
+#awoquote-root h1 {
+  margin: 4px 0;
+  font-size: 25px;
+}
+
+#awoquote-root h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+#awoquote-root h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+#awoquote-root .muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+#awoquote-root .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#awoquote-root .stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+#awoquote-root .stat small {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+
+#awoquote-root .stat strong {
+  font-size: 21px;
+  display: block;
+  margin-top: 4px;
+}
+
+#awoquote-root .grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+#awoquote-root .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#awoquote-root .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+#awoquote-root .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#awoquote-root .three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+#awoquote-root label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+
+#awoquote-root input,
+#awoquote-root select,
+#awoquote-root textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+#awoquote-root .btn {
+  background: #1e3a8a;
+  color: #ffffff;
+  border: 1px solid #1e3a8a;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#awoquote-root .btn.secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+#awoquote-root .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+#awoquote-root .pro-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #d97706, #eab308);
+  color: #0f2438;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 99px;
+  margin-left: 4px;
+}
+
+#awoquote-root .badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+#awoquote-root .sep {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+
+#awoquote-root .tablewrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+#awoquote-root table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#awoquote-root th,
+#awoquote-root td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: left;
+}
+
+#awoquote-root .totals-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+#awoquote-root .totals-box {
+  text-align: right;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+#awoquote-root .totals-box .grand {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+/* Live A4 Preview & Print Host */
+#awoquote-root .a4-preview-box,
+#aq-print-host .aq-a4-page {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 22px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.aq-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 3px solid #1e3a8a;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.aq-doc-meta {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.aq-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.aq-doc-table th {
+  background: #1e3a8a;
+  color: #ffffff;
+  padding: 7px 8px;
+  font-size: 11px;
+}
+
+.aq-doc-table td {
+  border-bottom: 1px solid #cbd5e1;
+  padding: 7px 8px;
+  font-size: 11.5px;
+  color: #0f172a;
+}
+
+.aq-doc-footer {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #cbd5e1;
+}
+
+.aq-sign-box {
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  min-height: 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#awoquote-root .hidden { display: none !important; }
+
+#awoquote-root dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: min(560px, 92vw);
+  padding: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+#awoquote-root #toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #0f2438;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  z-index: 9999;
+}
+
+#aq-print-host { display: none; }
+
+@media (max-width: 1024px) {
+  #awoquote-root .shell,
+  #awoquote-root .grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body > *:not(#aq-print-host),
+  #wpadminbar, #adminmenumain, #adminmenuback, #adminmenuwrap, #wpfooter {
+    display: none !important;
+  }
+  #aq-print-host {
+    display: block !important;
+    background: #fff !important;
+  }
+  #aq-print-host .aq-a4-page {
+    border: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
